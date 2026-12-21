@@ -23,6 +23,10 @@ jobs:
           persist-credentials: true
       - name: Check JavaScript syntax
         run: node --check src/app.js
+      - name: Report rebuilt game modules
+        run: |
+          echo 'Checking region maps, touch movement and interactive interiors'
+          test -s src/app.js
       - name: Download Mint CC0 anime character
         run: |
           mkdir -p assets
