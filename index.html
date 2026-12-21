@@ -2,38 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#9ed9ef"><meta name="description" content="A 3D English travel adventure. Explore, move, meet characters and complete missions.">
-<title>My English Travel World — 3D Adventure</title>
+<meta name="theme-color" content="#b8e6ee"><meta name="description" content="Explore the USA and UK in an illustrated 3D English travel adventure.">
+<title>My English Travel World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="src/styles.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<div id="game">
-<header class="hud-top">
- <a class="logo" href="./"><span class="logo-icon">✈</span><span>MY ENGLISH<br><b>TRAVEL WORLD</b></span></a>
- <div class="hud-right"><div class="level-pill">✦ <span id="level">LEVEL 1</span></div><div class="coin-pill">🪙 <b id="coins">0</b></div><button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫</button></div>
+<div id="app">
+<header class="topbar">
+ <a class="brand" href="./"><span class="brand-mark">✈</span><span><b>MY ENGLISH</b><small>TRAVEL WORLD</small></span></a>
+ <div class="top-actions"><div class="xp-chip">✦ <span id="xp">0</span> XP</div><div class="coin-chip">🪙 <span id="coins">0</span></div><button class="round-btn" id="soundBtn" aria-label="Sound">♫</button></div>
 </header>
-<main id="world-wrap">
- <div id="world" aria-label="Interactive 3D travel world"></div>
- <div class="world-title"><span class="live-dot"></span> <span id="zoneName">WELCOME ISLAND</span><small id="zoneHint">Explore • Meet • Speak</small></div>
- <div class="quest-card"><div class="quest-top"><span class="quest-label">✦ CURRENT MISSION</span><span id="questCount">0 / 3</span></div><h2 id="questTitle">Meet the local guide</h2><p id="questDesc">Walk to the guide and press INTERACT.</p><div class="quest-track"><i id="questBar"></i></div></div>
- <div class="mini-map"><span class="map-title">WORLD MAP</span><div class="map-island"><i></i><b>✦</b></div><small>YOUR LOCATION</small></div>
- <div class="character-tag" id="characterTag">🧑‍✈️ YOU</div>
- <div class="controls" aria-label="Character movement controls">
-  <div class="dpad">
-   <button class="move up" data-move="forward" aria-label="Move forward">▲</button>
-   <button class="move left" data-move="left" aria-label="Move left">◀</button>
-   <button class="move down" data-move="back" aria-label="Move backward">▼</button>
-   <button class="move right" data-move="right" aria-label="Move right">▶</button>
-  </div>
-  <button id="interactBtn" class="interact" disabled><span>✦</span> INTERACT</button>
+<main class="stage">
+ <div id="world" aria-label="3D travel adventure"></div>
+ <div class="scene-vignette"></div>
+ <div class="location-card"><span class="eyebrow"><i></i> YOUR DESTINATION</span><b id="zoneName">SAN FRANCISCO</b><small id="zoneSub">United States · West Coast</small></div>
+ <button class="map-switch" id="mapSwitch"><span>🗺️</span><span><b>CHANGE WORLD</b><small>USA ⇄ UK</small></span><strong>↗</strong></button>
+ <div class="mission-hud"><div class="mission-hud-top"><span>✦ ACTIVE ADVENTURE</span><b id="missionProgress">01 / 04</b></div><h2 id="missionTitle">A warm welcome</h2><p id="missionHint">Find Mia, your local travel guide.</p><div class="progress-line"><i id="progressFill"></i></div></div>
+ <div class="map-radar"><span>LOCAL MAP</span><div class="radar-art"><i class="radar-path"></i><i class="radar-dot"></i><b>✦</b></div><small id="radarName">PIER DISTRICT</small></div>
+ <div class="character-label" id="characterLabel">✦ YOUR TRAVELLER</div>
+ <div class="touch-controls">
+  <div class="joystick"><button class="joy up" data-move="forward">▲</button><button class="joy left" data-move="left">◀</button><button class="joy down" data-move="back">▼</button><button class="joy right" data-move="right">▶</button><div class="joy-core">✦</div></div>
+  <button id="interact" class="action-btn" disabled><span>✧</span><b>INTERACT</b><small>Talk · Explore · Learn</small></button>
  </div>
- <div class="toast" id="toast" role="status"></div>
- <div class="loading" id="loading"><div class="loader-orb">✈</div><b>Preparing your adventure…</b><span>Building your 3D travel world</span></div>
+ <div class="loading-screen" id="loading"><div class="loading-logo">✈</div><b>Preparing your journey</b><span>Loading your illustrated world…</span></div>
+ <div class="toast" id="toast"></div>
 </main>
-<footer class="bottom-bar"><button class="tab active" data-tab="world">🌎 <span>World</span></button><button class="tab" data-tab="missions">📜 <span>Missions</span></button><button class="tab" data-tab="passport">📘 <span>Passport</span></button><button class="tab" data-tab="guide">💬 <span>Travel tips</span></button></footer>
+<nav class="dock">
+ <button class="dock-item active" data-panel="world"><span>🌍</span><small>Explore</small></button>
+ <button class="dock-item" data-panel="missions"><span>📜</span><small>Missions</small><i id="missionDot"></i></button>
+ <button class="dock-item" data-panel="passport"><span>🛂</span><small>Passport</small></button>
+ <button class="dock-item" data-panel="phrasebook"><span>📖</span><small>Phrasebook</small></button>
+ <button class="dock-item" data-panel="settings"><span>⚙️</span><small>Guide</small></button>
+</nav>
 </div>
-<div class="dialog hidden" id="dialog"><div class="dialog-card"><button class="dialog-close" id="dialogClose" aria-label="Close">×</button><div class="dialog-avatar" id="dialogAvatar">🧑‍✈️</div><div class="dialog-kicker" id="dialogKicker">TRAVEL GUIDE</div><h2 id="dialogTitle">Welcome, traveller!</h2><p id="dialogText"></p><div id="dialogChoices" class="dialog-choices"></div><div id="dialogFeedback" class="feedback"></div></div></div>
-<div class="panel hidden" id="panel"><div class="panel-card"><button class="dialog-close" id="panelClose">×</button><div class="dialog-kicker" id="panelKicker">YOUR JOURNEY</div><h2 id="panelTitle">Missions</h2><div id="panelBody"></div></div></div>
+<div class="overlay hidden" id="dialog"><section class="dialog-card"><button class="close" data-close="dialog">×</button><div class="dialog-head"><div class="npc-portrait" id="npcPortrait">👩🏻‍✈️</div><div><span class="eyebrow" id="dialogKicker">TRAVEL STORY</span><h2 id="dialogTitle">A warm welcome</h2></div></div><p class="dialog-copy" id="dialogText"></p><div id="dialogExtra"></div><div class="choice-list" id="choices"></div><div class="feedback" id="feedback"></div><div class="dialog-tools"><button id="listenBtn" class="soft-btn">🔊 Listen</button><button id="speakBtn" class="soft-btn">🎙 Speak</button></div></section></div>
+<div class="overlay hidden" id="panel"><section class="panel-card"><button class="close" data-close="panel">×</button><span class="eyebrow" id="panelKicker">YOUR JOURNEY</span><h2 id="panelTitle">Choose your next adventure</h2><div id="panelContent"></div></section></div>
 <script type="module" src="src/app.js"></script>
 </body></html>
