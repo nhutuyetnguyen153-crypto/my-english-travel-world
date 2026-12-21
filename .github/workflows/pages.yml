@@ -21,6 +21,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: true
+      - name: Check JavaScript syntax
+        run: node --check src/app.js
       - name: Download Mint CC0 anime character
         run: |
           mkdir -p assets
