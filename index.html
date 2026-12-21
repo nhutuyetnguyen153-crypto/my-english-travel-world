@@ -1,18 +1,39 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f0df"><meta name="description" content="Explore the USA and UK while learning practical English.">
-<title>My English Travel World</title><link rel="stylesheet" href="src/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#9ed9ef"><meta name="description" content="A 3D English travel adventure. Explore, move, meet characters and complete missions.">
+<title>My English Travel World — 3D Adventure</title>
+<link rel="stylesheet" href="src/styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-mark">✈</span><span>MY ENGLISH<br><b>TRAVEL WORLD</b></span></a><nav><a href="#explore">Explore</a><a href="#practice">Practice</a><a href="#passport">My passport</a></nav><button class="sound" id="soundBtn" aria-label="Toggle sound">♫ Sound</button></header>
-<main>
-<section class="hero"><div class="hero-copy"><p class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</p><h1>Learn English.<br><em>See the world.</em></h1><p class="intro">Pack your curiosity and travel across the United States and the United Kingdom. Every stop is a new chance to speak, listen and discover.</p><a class="primary" href="#explore">Start exploring <span>→</span></a><div class="hero-stats"><span><b>2</b> countries</span><span><b>∞</b> discoveries</span><span><b>4</b> skills</span></div></div><div class="hero-art" aria-label="Illustration of a travel landscape"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="mountain back"></div><div class="mountain front"></div><div class="road"></div><div class="pin pin-one">USA</div><div class="pin pin-two">UK</div><div class="plane">✈</div><div class="art-label">LET'S GO!</div></div></section>
-<section class="section" id="explore"><div class="section-head"><div><p class="eyebrow">CHOOSE YOUR DESTINATION</p><h2>Where to today?</h2></div><p>Two countries. Hundreds of stories.<br>One language to connect them all.</p></div><div class="destinations"><article class="destination usa"><div class="dest-top"><span class="flag">🇺🇸</span><span class="stamp">01 / NORTH AMERICA</span></div><div class="landmark liberty">🗽</div><h3>The United States</h3><p>From bright city streets to breathtaking national parks.</p><div class="chips"><span>New York</span><span>California</span><span>Texas</span></div><button class="explore-btn" data-country="USA">Explore the USA <b>↗</b></button></article><article class="destination uk"><div class="dest-top"><span class="flag">🇬🇧</span><span class="stamp">02 / EUROPE</span></div><div class="landmark london">🏰</div><h3>The United Kingdom</h3><p>Discover historic towns, royal landmarks and local life.</p><div class="chips"><span>England</span><span>Scotland</span><span>Wales</span></div><button class="explore-btn" data-country="UK">Explore the UK <b>↗</b></button></article></div></section>
-<section class="section practice" id="practice"><div class="section-head"><div><p class="eyebrow">MAKE EVERY MOMENT COUNT</p><h2>Learn as you travel</h2></div><p>Small missions help you build confidence<br>for real-world conversations.</p></div><div class="mission-grid"><article class="mission"><span class="mission-icon">🧭</span><small>01 · DISCOVER</small><h3>Travel stories</h3><p>Read about places, culture and the people you meet.</p></article><article class="mission"><span class="mission-icon">💬</span><small>02 · COMMUNICATE</small><h3>Speak with confidence</h3><p>Practise useful phrases for everyday travel moments.</p></article><article class="mission"><span class="mission-icon">🎧</span><small>03 · LISTEN</small><h3>Catch the details</h3><p>Train your ears with short listening challenges.</p></article><article class="mission"><span class="mission-icon">✍️</span><small>04 · CREATE</small><h3>Use your words</h3><p>Write, respond and make each new phrase your own.</p></article></div></section>
-<section class="passport" id="passport"><div class="passport-icon">📘</div><div><p class="eyebrow">YOUR PERSONAL JOURNEY</p><h2>Every trip earns a stamp.</h2><p>Your completed activities and saved vocabulary stay on this device.</p></div><div class="progress"><strong id="stampCount">0</strong><span>stamps collected</span></div></section>
-</main><footer><span>MY ENGLISH TRAVEL WORLD</span><span>Curiosity is your passport. English is your key. ✦</span></footer>
-<div class="modal hidden" id="modal"><div class="modal-card"><button class="close" id="closeModal">×</button><p class="eyebrow" id="modalEyebrow">YOUR ADVENTURE</p><h2 id="modalTitle">Choose a stop</h2><p id="modalText"></p><div id="stopList" class="stop-list"></div></div></div>
-<script src="src/app.js"></script>
+<div id="game">
+<header class="hud-top">
+ <a class="logo" href="./"><span class="logo-icon">✈</span><span>MY ENGLISH<br><b>TRAVEL WORLD</b></span></a>
+ <div class="hud-right"><div class="level-pill">✦ <span id="level">LEVEL 1</span></div><div class="coin-pill">🪙 <b id="coins">0</b></div><button id="soundBtn" class="icon-btn" aria-label="Toggle sound">♫</button></div>
+</header>
+<main id="world-wrap">
+ <div id="world" aria-label="Interactive 3D travel world"></div>
+ <div class="world-title"><span class="live-dot"></span> <span id="zoneName">WELCOME ISLAND</span><small id="zoneHint">Explore • Meet • Speak</small></div>
+ <div class="quest-card"><div class="quest-top"><span class="quest-label">✦ CURRENT MISSION</span><span id="questCount">0 / 3</span></div><h2 id="questTitle">Meet the local guide</h2><p id="questDesc">Walk to the guide and press INTERACT.</p><div class="quest-track"><i id="questBar"></i></div></div>
+ <div class="mini-map"><span class="map-title">WORLD MAP</span><div class="map-island"><i></i><b>✦</b></div><small>YOUR LOCATION</small></div>
+ <div class="character-tag" id="characterTag">🧑‍✈️ YOU</div>
+ <div class="controls" aria-label="Character movement controls">
+  <div class="dpad">
+   <button class="move up" data-move="forward" aria-label="Move forward">▲</button>
+   <button class="move left" data-move="left" aria-label="Move left">◀</button>
+   <button class="move down" data-move="back" aria-label="Move backward">▼</button>
+   <button class="move right" data-move="right" aria-label="Move right">▶</button>
+  </div>
+  <button id="interactBtn" class="interact" disabled><span>✦</span> INTERACT</button>
+ </div>
+ <div class="toast" id="toast" role="status"></div>
+ <div class="loading" id="loading"><div class="loader-orb">✈</div><b>Preparing your adventure…</b><span>Building your 3D travel world</span></div>
+</main>
+<footer class="bottom-bar"><button class="tab active" data-tab="world">🌎 <span>World</span></button><button class="tab" data-tab="missions">📜 <span>Missions</span></button><button class="tab" data-tab="passport">📘 <span>Passport</span></button><button class="tab" data-tab="guide">💬 <span>Travel tips</span></button></footer>
+</div>
+<div class="dialog hidden" id="dialog"><div class="dialog-card"><button class="dialog-close" id="dialogClose" aria-label="Close">×</button><div class="dialog-avatar" id="dialogAvatar">🧑‍✈️</div><div class="dialog-kicker" id="dialogKicker">TRAVEL GUIDE</div><h2 id="dialogTitle">Welcome, traveller!</h2><p id="dialogText"></p><div id="dialogChoices" class="dialog-choices"></div><div id="dialogFeedback" class="feedback"></div></div></div>
+<div class="panel hidden" id="panel"><div class="panel-card"><button class="dialog-close" id="panelClose">×</button><div class="dialog-kicker" id="panelKicker">YOUR JOURNEY</div><h2 id="panelTitle">Missions</h2><div id="panelBody"></div></div></div>
+<script type="module" src="src/app.js"></script>
 </body></html>
