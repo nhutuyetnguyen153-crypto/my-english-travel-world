@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const MINT_MODEL='https://cdn.mint.gg/owned-artifacts/156b7d869106ada816eab10d273cbcd60774a9fbce33316610ba1502b73c2af4';
+const MINT_MODEL='./assets/cute-anime-girl-character.glb';
 const saveKey='metw-v2-progress';
 let progress={coins:0,xp:0,done:[],world:'usa',muted:true};
 try{progress={...progress,...JSON.parse(localStorage.getItem(saveKey)||'{}')}}catch{}
