@@ -116,7 +116,7 @@ const REGIONS={
  ]
 };
 let activeRegion=progress.place||(currentWorld==='usa'?'california':'england'),tapTarget=null,interiorMode='';
-const tapRay=new THREE.Raycaster(),tapPoint=new THREE.Vector2(),tapGround=new THREE.Plane(new THREE.Vector3(0,1,0),0),tapHit=new THREE.Vector3(),tapObjects=[];
+const tapObjects=[];
 function makeRegionWorld(){
  clearWorld();const all=REGIONS[currentWorld],r=all.find(x=>x[0]===activeRegion)||all[0];
  scene.background.set(r[4]);scene.fog.color.set(r[4]);
@@ -153,8 +153,6 @@ function makeRegionWorld(){
  player.position.set(0,0,43);camera.position.set(0,13,62);camera.lookAt(0,1,35);
  tapObjects.length=0; // hotspots are attached to the four highlighted entry buildings only
 }
-function moveToPoint(e){if(!player||!$('#dialog').classList.contains('hidden')||!$('#panel').classList.contains('hidden'))return;const rect=renderer.domElement.getBoundingClientRect();tapPoint.x=(e.clientX-rect.left)/rect.width*2-1;tapPoint.y=-((e.clientY-rect.top)/rect.height)*2+1;tapRay.setFromCamera(tapPoint,camera);const hits=tapRay.intersectObjects(sceneObjects,true);let enter=hits.find(h=>h.object.userData.enterable);if(enter){enterBuilding(enter.object.userData.enterable);return}if(tapRay.ray.intersectPlane(tapGround,tapHit)){tapTarget=tapHit.clone();tapTarget.x=THREE.MathUtils.clamp(tapTarget.x,-55,55);tapTarget.z=THREE.MathUtils.clamp(tapTarget.z,-62,62)}}
-renderer.domElement.addEventListener('pointerup',moveToPoint);
 function openDestinations(){const c=$('#panelContent');$('#panelKicker').textContent='EXPLORE THE WORLD';$('#panelTitle').textContent='Choose a state or region';c.innerHTML='<div class="region-tabs"><button data-country="usa">🇺🇸 United States · 8 states</button><button data-country="uk">🇬🇧 United Kingdom · 6 regions</button></div><div class="region-grid">'+REGIONS[currentWorld].map(r=>'<button class="region-card" data-region="'+r[0]+'"><b>'+r[1]+'</b><small>'+r[2]+'</small><span>'+r[3]+'</span></button>').join('')+'</div>';$('[data-country]').forEach(b=>b.onclick=()=>{currentWorld=b.dataset.country;openDestinations()});$('[data-region]').forEach(b=>b.onclick=()=>{activeRegion=b.dataset.region;progress.world=currentWorld;progress.place=activeRegion;persist();makeRegionWorld();$('#panel').classList.add('hidden');toast('Welcome to '+REGIONS[currentWorld].find(r=>r[0]===activeRegion)[2]+'!')});$('#panel').classList.remove('hidden')}
 function enterBuilding(info){interiorMode=info.kind;buildInterior(info.kind)}
 function buildInterior(type){
